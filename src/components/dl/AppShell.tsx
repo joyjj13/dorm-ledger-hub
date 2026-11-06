@@ -8,7 +8,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Brand } from "./Brand";
 import { cn } from "@/lib/utils";
 
-export type NavItem = { id: string; label: string; icon: LucideIcon; badge?: number };
+export type NavItem = { id: string; label: string; icon: LucideIcon; badge?: number | undefined };
 
 export function AppShell(props: {
   nav: { title: string; items: NavItem[] }[];
