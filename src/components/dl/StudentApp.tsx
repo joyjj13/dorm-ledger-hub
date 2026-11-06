@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   LayoutDashboard, Wallet, Receipt, Megaphone, Phone, MessageSquareHeart, Plus, Pencil, Trash2, Download,
-  Search, GraduationCap, TrendingUp, CalendarClock, PiggyBank, Target, MapPin, Clock, Facebook, Smartphone, Building2, FileText,
+  Search, GraduationCap, PieChart as PieIcon, TrendingUp, CalendarClock, PiggyBank, Target, MapPin, Clock, Facebook, Smartphone, Building2, FileText,
 } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend, AreaChart, Area } from "recharts";
 import { supabase } from "@/integrations/supabase/client";
@@ -133,7 +133,7 @@ export function StudentApp({ profile }: { profile: Tables<"profiles"> }) {
       </div>
 
       <div id="s-budget" className="grid scroll-mt-6 gap-6 xl:grid-cols-5">
-        <Section id="s-cat" title="Spending by category" icon={PieChart as never} className="xl:col-span-2">
+        <Section id="s-cat" title="Spending by category" icon={PieIcon} className="xl:col-span-2">
           {pie.length ? (
             <div className="h-72">
               <ResponsiveContainer>
