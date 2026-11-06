@@ -75,7 +75,7 @@ export function landlordAnalytics(bills: Bill[]) {
 }
 
 export const monthLabel = (ym: string) => {
-  const [y, m] = ym.split("-").map(Number);
+  const [y = 0, m = 1] = ym.split("-").map(Number);
   return new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "short", year: "numeric" });
 };
 

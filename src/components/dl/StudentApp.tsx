@@ -293,7 +293,7 @@ export function StatusPill({ paid, due }: { paid: boolean; due: string }) {
   );
 }
 
-function ContactRow({ icon: Icon, label, value, link }: { icon: typeof Phone; label: string; value?: string | null; link?: boolean }) {
+function ContactRow({ icon: Icon, label, value, link }: { icon: typeof Phone; label: string; value?: string | null | undefined; link?: boolean }) {
   const safe = link && value && /^https?:\/\//i.test(value);
   return (
     <div className="flex items-center gap-3 rounded-lg bg-muted/40 px-3 py-2.5">
