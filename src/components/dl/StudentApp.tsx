@@ -393,14 +393,15 @@ function FeedbackForm({ landlordId }: { landlordId: string | null }) {
   const [rating, setRating] = useState(5);
   const [msg, setMsg] = useState("");
   const [anon, setAnon] = useState(false);
+  const [category, setCategory] = useState<string>("General");
   const send = useMutation({
     mutationFn: async () => {
       if (!landlordId) throw new Error("You're not linked to a dorm");
       if (!msg.trim()) throw new Error("Write a short message");
-      const { error } = await supabase.from("feedback").insert({ landlord_id: landlordId, rating, message: msg.trim(), anonymous: anon });
+      const { error } = await supabase.from("feedback").insert({ landlord_id: landlordId, rating, message: msg.trim(), anonymous: anon, category });
       if (error) throw error;
     },
-    onSuccess: () => { setMsg(""); setAnon(false); setRating(5); qc.invalidateQueries({ queryKey: ["feedback_wall"] }); toast.success("Thanks for your feedback!"); },
+    onSuccess: () => { setMsg(""); setAnon(false); setRating(5); setCategory("General"); qc.invalidateQueries({ queryKey: ["feedback_wall"] }); toast.success("Thanks for your feedback!"); },
     onError: (e: Error) => toast.error(e.message),
   });
   return (
