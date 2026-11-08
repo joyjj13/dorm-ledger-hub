@@ -17,7 +17,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AppShell, Empty, Kpi, Section, Stars } from "./AppShell";
 import { FeedbackWall } from "./FeedbackWall";
-import { CATEGORIES, CATEGORY_COLORS, peso, studentAnalytics, todayISO, toCSV, type Expense } from "@/lib/dormledge";
+import { CATEGORIES, CATEGORY_COLORS, FEEDBACK_CATEGORIES, peso, studentAnalytics, todayISO, toCSV, type Expense } from "@/lib/dormledge";
 
 const tooltipStyle = { background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 10, color: "var(--foreground)" };
 
@@ -393,19 +393,28 @@ function FeedbackForm({ landlordId }: { landlordId: string | null }) {
   const [rating, setRating] = useState(5);
   const [msg, setMsg] = useState("");
   const [anon, setAnon] = useState(false);
+  const [category, setCategory] = useState<string>("General");
   const send = useMutation({
     mutationFn: async () => {
       if (!landlordId) throw new Error("You're not linked to a dorm");
       if (!msg.trim()) throw new Error("Write a short message");
-      const { error } = await supabase.from("feedback").insert({ landlord_id: landlordId, rating, message: msg.trim(), anonymous: anon });
+      const { error } = await supabase.from("feedback").insert({ landlord_id: landlordId, rating, message: msg.trim(), anonymous: anon, category });
       if (error) throw error;
     },
-    onSuccess: () => { setMsg(""); setAnon(false); setRating(5); qc.invalidateQueries({ queryKey: ["feedback_wall"] }); toast.success("Thanks for your feedback!"); },
+    onSuccess: () => { setMsg(""); setAnon(false); setRating(5); setCategory("General"); qc.invalidateQueries({ queryKey: ["feedback_wall"] }); toast.success("Thanks for your feedback!"); },
     onError: (e: Error) => toast.error(e.message),
   });
   return (
     <form onSubmit={(e) => { e.preventDefault(); send.mutate(); }} className="space-y-3 rounded-xl border border-border bg-muted/30 p-4">
-      <div className="flex items-center justify-between"><Label>Your rating</Label><Stars value={rating} onChange={setRating} size="h-6 w-6" /></div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2"><Label>Your rating</Label><Stars value={rating} onChange={setRating} size="h-6 w-6" /></div>
+        <Select value={category} onValueChange={setCategory}>
+          <SelectTrigger className="w-44"><SelectValue placeholder="Category" /></SelectTrigger>
+          <SelectContent>
+            {FEEDBACK_CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      </div>
       <Textarea value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={2000} placeholder="Share your experience with the dorm…" rows={3} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-sm text-muted-foreground"><Switch checked={anon} onCheckedChange={setAnon} /> Post anonymously</label>

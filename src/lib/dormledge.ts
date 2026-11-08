@@ -1,3 +1,5 @@
+export const FEEDBACK_CATEGORIES = ["Maintenance", "Facilities", "Cleanliness", "Management", "WiFi & Utilities", "General"] as const;
+
 export const CATEGORIES = ["Food", "Rent", "Electricity", "Water", "School", "Transportation", "Other"] as const;
 export type Category = (typeof CATEGORIES)[number];
 

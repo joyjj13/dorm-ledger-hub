@@ -170,6 +170,7 @@ export type Database = {
       feedback: {
         Row: {
           anonymous: boolean
+          category: string
           created_at: string
           id: string
           landlord_id: string
@@ -179,6 +180,7 @@ export type Database = {
         }
         Insert: {
           anonymous?: boolean
+          category?: string
           created_at?: string
           id?: string
           landlord_id: string
@@ -188,6 +190,7 @@ export type Database = {
         }
         Update: {
           anonymous?: boolean
+          category?: string
           created_at?: string
           id?: string
           landlord_id?: string
@@ -328,6 +331,7 @@ export type Database = {
         Returns: {
           anonymous: boolean
           author_name: string
+          category: string
           created_at: string
           id: string
           is_mine: boolean

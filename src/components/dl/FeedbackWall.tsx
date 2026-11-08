@@ -26,8 +26,9 @@ export function FeedbackWall() {
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {data.map((f) => (
           <div key={f.id} className="rounded-xl border border-border bg-muted/40 p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <Stars value={f.rating} />
+              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">{f.category}</span>
               <span className="text-[11px] text-muted-foreground">{new Date(f.created_at).toLocaleDateString()}</span>
             </div>
             <p className="mt-3 whitespace-pre-wrap text-sm">{f.message}</p>
